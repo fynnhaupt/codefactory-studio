@@ -1,0 +1,167 @@
+{
+  "version": 2,
+  "skills": {
+    "agent-browser": {
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "computedHash": "c3d8b82b1b229c3697cf5f21b5202375a7e6aea21c7059ab30f0bc6972664a98"
+    },
+    "better-auth-best-practices": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "skillPath": "better-auth/best-practices/SKILL.md",
+      "computedHash": ""
+    },
+    "better-auth-security-best-practices": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "skillPath": "security/SKILL.md",
+      "computedHash": ""
+    },
+    "cleanup": {
+      "source": "fynnhaupt/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cleanup/SKILL.md",
+      "computedHash": "240aaec72b5f5870ea22b7312127e96b71dd308ef7f796dbe3b0fd9104e9e69b"
+    },
+    "create-auth": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "skillPath": "better-auth/create-auth/SKILL.md",
+      "computedHash": ""
+    },
+    "design-taste-frontend": {
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc"
+    },
+    "documenting": {
+      "source": "fynnhaupt/skills",
+      "sourceType": "github",
+      "skillPath": "skills/documenting/SKILL.md",
+      "computedHash": "027f8b69277eb671746ecca77ee28f9b358d57b8a510f487e851b6b79118a022"
+    },
+    "email-and-password-best-practices": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "skillPath": "better-auth/emailAndPassword/SKILL.md",
+      "computedHash": ""
+    },
+    "figma-build": {
+      "source": "awdr74100/figwright",
+      "sourceType": "github",
+      "skillPath": "skills/figma-build/SKILL.md",
+      "computedHash": ""
+    },
+    "figma-codegen": {
+      "source": "awdr74100/figwright",
+      "sourceType": "github",
+      "skillPath": "skills/figma-codegen/SKILL.md",
+      "computedHash": ""
+    },
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "computedHash": ""
+    },
+    "grilling": {
+      "source": "fynnhaupt/skills",
+      "sourceType": "github",
+      "skillPath": "skills/grilling/SKILL.md",
+      "computedHash": "0f403812f5e41a76273dbbc094e6c325d881a5294721524b6abd5cb8a1622987"
+    },
+    "implementing": {
+      "source": "fynnhaupt/skills",
+      "sourceType": "github",
+      "skillPath": "skills/implementing/SKILL.md",
+      "computedHash": "5d2a33c64a48844eeff84268a0ebd1be5357d8efb7e42cfe07d9150a4ee0708d"
+    },
+    "organization-best-practices": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "skillPath": "better-auth/organization/SKILL.md",
+      "computedHash": ""
+    },
+    "prisma-cli": {
+      "source": "prisma/skills",
+      "sourceType": "github",
+      "skillPath": "prisma-cli/SKILL.md",
+      "computedHash": ""
+    },
+    "prisma-client-api": {
+      "source": "prisma/skills",
+      "sourceType": "github",
+      "skillPath": "prisma-client-api/SKILL.md",
+      "computedHash": ""
+    },
+    "prisma-orm-setup": {
+      "source": "prisma/skills",
+      "sourceType": "github",
+      "skillPath": "prisma-orm-setup/SKILL.md",
+      "computedHash": ""
+    },
+    "reviewing": {
+      "source": "fynnhaupt/skills",
+      "sourceType": "github",
+      "skillPath": "skills/reviewing/SKILL.md",
+      "computedHash": "2ff447556496485d81187838f5ceea5e13ddcc40ea99c4cd0486497e8f5ee746"
+    },
+    "rework-pr": {
+      "source": "fynnhaupt/skills",
+      "sourceType": "github",
+      "skillPath": "skills/rework-pr/SKILL.md",
+      "computedHash": "881953f8e2dfdaf2641527f95a91027f1cd6a006790049276dace5f5a69e167b"
+    },
+    "scope": {
+      "source": "fynnhaupt/skills",
+      "sourceType": "github",
+      "skillPath": "skills/scope/SKILL.md",
+      "computedHash": "a2b8f2bf1ba0ac0d52507043bf575a58b10d0347b1a262eaf1b51ca4a15f5be9"
+    },
+    "shadcn": {
+      "source": "shadcn-ui/ui",
+      "sourceType": "github",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "computedHash": ""
+    },
+    "testing": {
+      "source": "fynnhaupt/skills",
+      "sourceType": "github",
+      "skillPath": "skills/testing/SKILL.md",
+      "computedHash": "185f1657d974dbde6abdeff8055fd50264e5aebb37371d2a89604e6c2ef18e00"
+    },
+    "to-pr": {
+      "source": "fynnhaupt/skills",
+      "sourceType": "github",
+      "skillPath": "skills/to-pr/SKILL.md",
+      "computedHash": "e2ea7a7ea48ebd56139e4b73cb519c66797beb25302be893adb94d5bc252ddba"
+    },
+    "to-spec": {
+      "source": "fynnhaupt/skills",
+      "sourceType": "github",
+      "skillPath": "skills/to-spec/SKILL.md",
+      "computedHash": "14fb5aeb8f3bfa80b8f9159252290626bf0d607cdda1d23d5238d48769a17170"
+    },
+    "to-tasks": {
+      "source": "fynnhaupt/skills",
+      "sourceType": "github",
+      "skillPath": "skills/to-tasks/SKILL.md",
+      "computedHash": "338528e75ee1069d2c8c19c1aedeaaa13fc356e56932639e618e7fe8f97f8f04"
+    },
+    "two-factor-authentication-best-practices": {
+      "source": "better-auth/skills",
+      "sourceType": "github",
+      "skillPath": "better-auth/twoFactor/SKILL.md",
+      "computedHash": ""
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "computedHash": ""
+    }
+  }
+}

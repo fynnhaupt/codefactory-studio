@@ -53,3 +53,6 @@ next-env.d.ts
 
 # vitest
 .vitest/
+
+# vendored agent skills
+/.agents/

@@ -36,3 +36,44 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Project
+
+CodeFactory Studio: a self-hosted TypeScript platform for orchestrating automated software factories through a dashboard. It turns plans into test-verified pull requests, reworks them on request, and runs every job in an isolated Docker sandbox. Shipped as a Docker image (`output: 'standalone'`). Open source under AGPL-3.0. Status: early WIP.
+
+## Stack
+
+pnpm, Node 26.
+
+- Framework: `next` 16 (App Router, `cacheComponents` and `partialPrefetching` on), `react` / `react-dom` 19, TypeScript 5
+- Styling: `tailwindcss` 4 (via `@tailwindcss/turbopack`)
+- Unit tests: `vitest`, `jsdom`
+- E2E tests: `@playwright/test`
+- Tooling: `eslint` (`eslint-config-next`), `prettier` (`prettier-plugin-tailwindcss`), `husky`, `lint-staged`, `dotenv-load`
+- Releases: `@changesets/cli`, `@changesets/changelog-github`
+
+## Layout
+
+- `app/` — pages and the root layout
+- `env.ts` — loads `.env` files via dotenv-load
+- `tests/` — Playwright tests
+- `docs/` — conventions, glossary, and decisions
+- `.agents/skills/` — vendored agent skills (linked from `.claude/skills/`, pinned in `skills-lock.json`)
+
+## Commands
+
+| Command           | Purpose                              |
+| ----------------- | ------------------------------------ |
+| `pnpm dev`        | Dev server on port 3000              |
+| `pnpm type-check` | TypeScript check                     |
+| `pnpm lint`       | ESLint, zero warnings allowed        |
+| `pnpm format:fix` | Prettier                             |
+| `pnpm test`       | All tests                            |
+| `pnpm test:unit`  | Vitest                               |
+| `pnpm test:e2e`   | Playwright (starts dev on port 3100) |
+
+A Husky pre-commit hook runs lint-staged.
+
+## Conventions
+
+- Before starting any work, read [docs/CONVENTIONS.md](docs/CONVENTIONS.md) and follow its pointers.
