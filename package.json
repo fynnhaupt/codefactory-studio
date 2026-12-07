@@ -16,7 +16,8 @@
     "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
     "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
     "format": "prettier --check --ignore-unknown .",
-    "format:fix": "prettier --write --ignore-unknown ."
+    "format:fix": "prettier --write --ignore-unknown .",
+    "prepare": "husky"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -30,10 +31,19 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "lint-staged": {
+    "*.{html,css,json,md,yml,yaml}": "prettier --write --ignore-unknown",
+    "*.{ts,tsx,js,jsx}": [
+      "eslint --cache --max-warnings 0 --no-warn-ignored --fix",
+      "prettier --write --ignore-unknown"
+    ]
   },
   "packageManager": "pnpm@12.6.0"
 }
