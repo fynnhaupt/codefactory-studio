@@ -13,8 +13,7 @@ COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* pnpm-workspace.y
 
 RUN npm install -g corepack
 
-# GitHub Packages auth as a build secret, so the token never lands in an image layer
-RUN --mount=type=secret,id=pnpm_auth,env=pnpm_config__auth,required=true \
+RUN \
     if [ -f yarn.lock ]; then yarn --frozen-lockfile; \
     elif [ -f package-lock.json ]; then npm ci; \
     elif [ -f pnpm-lock.yaml ]; then corepack enable pnpm && pnpm i --frozen-lockfile; \
