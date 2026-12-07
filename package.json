@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
+    "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix ."
   },
   "dependencies": {
     "next": "16.5.0",
