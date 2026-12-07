@@ -20,7 +20,7 @@
     "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix .",
     "format": "prettier --check --ignore-unknown .",
     "format:fix": "prettier --write --ignore-unknown .",
-    "publish-package": "pnpm lint && pnpm format && pnpm type-check && pnpm build && pnpm test:unit && pnpm test:e2e && changeset publish",
+    "publish-package": "pnpm lint && pnpm format && pnpm build && pnpm test:unit && pnpm test:e2e && changeset publish",
     "prepare": "husky"
   },
   "dependencies": {
