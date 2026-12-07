@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/26327420-f308-4e26-b0fb-fdc3c0498a03" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/93bfbfeb-af66-4007-9097-37748fea85d5" />
+    <img width="340" alt="CodeFactory Logo" src="https://github.com/user-attachments/assets/dd75592b-0289-4382-998b-76904c0465b9">
+  </picture>
+</div>
 
-## Getting Started
+# Studio
 
-First, run the development server:
+<div>
+  <img src="https://img.shields.io/badge/Status-WIP-blue" alt="Status">
+  <a href="https://github.com/fynnhaupt/codefactory-studio/actions/workflows/check.yaml">
+    <img src="https://github.com/fynnhaupt/codefactory-studio/actions/workflows/check.yaml/badge.svg" alt="Check">
+  </a>
+  <a href="https://github.com/fynnhaupt/codefactory-studio/actions/workflows/deploy.yaml">
+    <img src="https://github.com/fynnhaupt/codefactory-studio/actions/workflows/deploy.yaml/badge.svg" alt="Deploy">
+  </a>
+  <a href="https://github.com/fynnhaupt/codefactory-studio/actions/workflows/audit.yaml">
+    <img src="https://github.com/fynnhaupt/codefactory-studio/actions/workflows/audit.yaml/badge.svg" alt="Audit">
+  </a>
+</div>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## What is CodeFactory Studio?
+
+A self-hosted typescript platform for orchestrating automated software factories through a unified dashboard:
+
+1. **Plan to Pull Request**: Reacts to new plans and builds finished, test-verified Pull Requests ready for your review and merge.
+2. **Rework on request**: When a rework is requested, picks up the existing Pull Request and applies the requested changes.
+3. **Isolated Sandboxing**: Executes every job inside isolated sandboxes using your custom `docker` images.
+
+CodeFactory Studio is completely **open-source** and **self-hosted** - designed to be fully customizable.
+
+> [!TIP]
+> We recommend [fynnhaupt/skills](https://github.com/fynnhaupt/skills), a set of skills tailored to CodeFactory Studio.
+
+## Installation
+
+### Docker
+
+```sh
+docker run -d --name codefactory-studio -p 3000:3000 ghcr.io/fynnhaupt/codefactory-studio:latest
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Docker Compose
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```yaml
+services:
+  codefactory-studio:
+    image: ghcr.io/fynnhaupt/codefactory-studio:latest
+    container_name: codefactory-studio
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+docker compose up -d
+```
 
-## Learn More
+The dashboard is then available at [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+Tags: `latest` is the newest stable release, `rc` the newest pre-release, and `<major>.<minor>` or `<version>` pin a specific release.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Development
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Requires [Node.js](https://nodejs.org) 26 and [pnpm](https://pnpm.io).
 
-## Deploy on Vercel
+```sh
+pnpm install
+pnpm dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Open [http://localhost:3000](http://localhost:3000) to see the dashboard.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command           | What it does                         |
+| ----------------- | ------------------------------------ |
+| `pnpm dev`        | Start the development server         |
+| `pnpm build`      | Build for production                 |
+| `pnpm start`      | Start the production build           |
+| `pnpm type-check` | Check types with TypeScript          |
+| `pnpm lint`       | Lint with ESLint                     |
+| `pnpm format`     | Check formatting with Prettier       |
+| `pnpm test`       | Run all tests                        |
+| `pnpm test:unit`  | Run unit tests with Vitest           |
+| `pnpm test:e2e`   | Run end-to-end tests with Playwright |
+
+To build the Docker image locally:
+
+```sh
+docker build -t codefactory-studio .
+```
+
+Releases are managed with [Changesets](https://github.com/changesets/changesets): add one with `pnpm changeset` for every change that should land in a release.
+
+## License
+
+Released under the [AGPL-3.0 License](https://github.com/fynnhaupt/codefactory-studio/blob/main/LICENSE)
