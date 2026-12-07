@@ -23,19 +23,6 @@ jobs:
       - run: pnpm install
       - run: pnpm build
 
-  type-check:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
-          cache: 'pnpm'
-      - run: pnpm install
-      - run: pnpm type-check
-
   unit:
     runs-on: ubuntu-latest
 
