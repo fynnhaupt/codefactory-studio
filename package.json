@@ -12,6 +12,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "type-check": "tsc --noEmit",
     "lint": "eslint --cache --max-warnings 0 --no-warn-ignored .",
     "lint:fix": "eslint --cache --max-warnings 0 --no-warn-ignored --fix ."
   },
