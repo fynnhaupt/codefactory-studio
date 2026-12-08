@@ -11,3 +11,4 @@
 - Separate logical steps in a function, and sibling JSX blocks, with one blank line.
 - When a tool would load env vars through its own importer like `dotenv`, import `env.ts` (dotenv-load) instead; never import `dotenv`.
 - Put all UI text in `messages/<locale>.json` and render it through `next-intl`; never hardcode user-facing strings in JSX (see [0002](../decisions/0002-next-intl-from-the-start.md)).
+- Put client UI state in a Zustand store in `stores/<name>.ts`, one store per file, exporting a `use<Name>Store` hook (e.g. `stores/sidebar.ts` → `useSidebarStore`); never put server data in a store (see [0004](../decisions/0004-zustand-for-client-ui-state.md)).
