@@ -58,3 +58,9 @@ node_modules/
 /playwright/.auth/
 
 /generated/prisma
+
+# SQLite
+*.db
+*.db-journal
+*.db-shm
+*.db-wal

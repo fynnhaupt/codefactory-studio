@@ -58,6 +58,13 @@ COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone/ ./
 COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
+COPY --from=builder --chown=nextjs:nodejs /app/prisma.config.ts /app/env.ts ./
+
+# SQLite database lives in a volume so data survives container recreation
+RUN mkdir -p /app/data && chown nextjs:nodejs /app/data
+ENV DATABASE_URL="file:/app/data/codefactory.db"
+VOLUME /app/data
 
 USER nextjs
 
@@ -68,4 +75,4 @@ ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
 WORKDIR /app
-CMD ["node", "server.js"]
+CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && exec node server.js"]

@@ -46,7 +46,12 @@ CodeFactory Studio: a self-hosted TypeScript platform for orchestrating automate
 pnpm, Node 26.
 
 - Framework: `next` 16 (App Router, `cacheComponents` and `partialPrefetching` on), `react` / `react-dom` 19, TypeScript 5
-- Styling: `tailwindcss` 4 (via `@tailwindcss/turbopack`)
+- Styling: `tailwindcss` 4 (via `@tailwindcss/turbopack`), `shadcn` on `@base-ui/react`, `lucide-react`
+- i18n: `next-intl`
+- Auth: `better-auth` (Prisma adapter)
+- Database: Prisma 7 on SQLite (`@prisma/adapter-better-sqlite3`), client generated to `generated/prisma/`
+- Client data and state: `swr`, `zustand`
+- Forms: `react-hook-form`, `zod`
 - Unit tests: `vitest`, `jsdom`
 - E2E tests: `@playwright/test`
 - Tooling: `eslint` (`eslint-config-next`), `prettier` (`prettier-plugin-tailwindcss`), `husky`, `lint-staged`, `dotenv-load`
@@ -54,7 +59,14 @@ pnpm, Node 26.
 
 ## Layout
 
-- `app/` — pages and the root layout
+- `app/[locale]/` — locale-prefixed pages and the root layout
+- `app/api/auth/[...all]/` — Better Auth route handler
+- `components/ui/` — shadcn components
+- `lib/` — auth server/client, Prisma client, utilities (`lib/config/`, `lib/helpers/` per code conventions)
+- `i18n/` — next-intl routing, navigation, and request config
+- `messages/` — UI text per locale
+- `prisma/` — schema and migrations
+- `proxy.ts` — next-intl locale middleware
 - `env.ts` — loads `.env` files via dotenv-load
 - `tests/` — Playwright tests
 - `docs/` — conventions, glossary, and decisions
