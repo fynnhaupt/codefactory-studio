@@ -32,8 +32,8 @@
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.1.0",
     "@playwright/test": "^1.65.2",
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.1",
@@ -46,8 +46,8 @@
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5",
+    "tailwindcss": "4.3.5",
+    "typescript": "^6",
     "vitest": "^5.1.2"
   },
   "lint-staged": {
