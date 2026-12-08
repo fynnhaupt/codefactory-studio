@@ -56,7 +56,7 @@
     "cross-env": "^10.1.0",
     "dotenv-load": "^3.0.0",
     "eslint": "^10",
-    "eslint-config-next": "16.5.0",
+    "eslint-config-next": "16.5.1",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
     "lint-staged": "^17.7.0",
