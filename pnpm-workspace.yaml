@@ -1,7 +1,7 @@
 allowBuilds:
-  '@parcel/watcher': set this to true or false
+  '@parcel/watcher': true
   '@prisma/engines': true
-  '@swc/core': set this to true or false
+  '@swc/core': true
   better-sqlite3: true
   esbuild: true
   prisma: true
