@@ -132,3 +132,9 @@ AGENTS.md
 *.gemini*
 *.openai*
 *.anthropic*
+
+# SQLite
+*.db
+*.db-journal
+*.db-shm
+*.db-wal

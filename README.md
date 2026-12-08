@@ -36,7 +36,11 @@ CodeFactory Studio is completely **open-source** and **self-hosted** - designed 
 ### Docker
 
 ```sh
-docker run -d --name codefactory-studio -p 3000:3000 ghcr.io/fynnhaupt/codefactory-studio:latest
+docker run -d --name codefactory-studio -p 3000:3000 \
+  -v codefactory-data:/app/data \
+  -e BETTER_AUTH_SECRET=some_secret \
+  -e BETTER_AUTH_URL=https://your-domain.com \
+  ghcr.io/fynnhaupt/codefactory-studio:latest
 ```
 
 ### Docker Compose
@@ -49,6 +53,14 @@ services:
     restart: unless-stopped
     ports:
       - 3000:3000
+    volumes:
+      - codefactory-data:/app/data
+    environment:
+      BETTER_AUTH_SECRET: some_secret
+      BETTER_AUTH_URL: https://your-domain.com
+
+volumes:
+  codefactory-data:
 ```
 
 ```sh
@@ -56,6 +68,8 @@ docker compose up -d
 ```
 
 The dashboard is then available at [http://localhost:3000](http://localhost:3000).
+
+Set `BETTER_AUTH_SECRET` to a random value (e.g. `openssl rand -base64 32`) and `BETTER_AUTH_URL` to the URL the dashboard is served from. The SQLite database is stored in the `/app/data` volume and migrated on every start. See [.env.example](.env.example) for all variables.
 
 Tags: `latest` is the newest stable release, `rc` the newest pre-release, and `<major>.<minor>` or `<version>` pin a specific release.
 
