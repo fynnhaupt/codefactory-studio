@@ -10,3 +10,4 @@
 - Return early with guard clauses instead of nesting `if`/`else`. Keep a one-statement guard on one line (e.g. `if (!ref) return;`).
 - Separate logical steps in a function, and sibling JSX blocks, with one blank line.
 - When a tool would load env vars through its own importer like `dotenv`, import `env.ts` (dotenv-load) instead; never import `dotenv`.
+- Put all UI text in `messages/<locale>.json` and render it through `next-intl`; never hardcode user-facing strings in JSX (see [0002](../decisions/0002-next-intl-from-the-start.md)).
