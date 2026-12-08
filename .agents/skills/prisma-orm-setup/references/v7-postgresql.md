@@ -27,15 +27,15 @@ generator client {
 In `prisma.config.ts`:
 
 ```typescript
-import 'dotenv/config';
-import { defineConfig, env } from 'prisma/config';
+import 'dotenv/config'
+import { defineConfig, env } from 'prisma/config'
 
 export default defineConfig({
   schema: 'prisma/schema.prisma',
   datasource: {
-    url: env('DATABASE_URL')
-  }
-});
+    url: env('DATABASE_URL'),
+  },
+})
 ```
 
 ## 3. Environment Variable
@@ -64,36 +64,33 @@ postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=SCHEMA
 Use a driver adapter for the standard SQL workflow.
 
 1. Install adapter and driver:
-
    ```bash
    npm install @prisma/adapter-pg@7 pg
    ```
 
 2. Instantiate Prisma Client with the adapter:
    ```typescript
-   import 'dotenv/config';
-   import { PrismaClient } from '../generated/client';
-   import { PrismaPg } from '@prisma/adapter-pg';
+   import 'dotenv/config'
+   import { PrismaClient } from '../generated/client'
+   import { PrismaPg } from '@prisma/adapter-pg'
 
-   const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
-   const prisma = new PrismaClient({ adapter });
+   const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   const prisma = new PrismaClient({ adapter })
    ```
 
 ## Common Issues
 
 ### "Can't reach database server"
-
 - Check host and port
 - Check firewall settings
 - Ensure database is running
+- If `DATABASE_URL` is unset or still the `prisma init` placeholder (`postgresql://user:password@localhost:5432/mydb`), there is no database yet: follow [No working database](../SKILL.md#no-working-database)
 
 ### "Authentication failed"
-
 - Check user/password
 - Special characters in password must be URL-encoded
 
 ### "Schema does not exist"
-
 - Ensure `?schema=public` (or your schema) is in the URL
 
 ## References
