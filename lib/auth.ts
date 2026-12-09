@@ -1,16 +1,18 @@
 import { betterAuth } from 'better-auth/minimal';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
-import { admin } from 'better-auth/plugins';
+import { admin, testUtils } from 'better-auth/plugins';
 import { ac, getHighestRoleIndex, roles, adminRoles } from './permissions';
 import { getPrisma } from './prisma';
 import { APIError, createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
+import { Auth } from 'better-auth';
 
 declare global {
-  var auth: ReturnType<typeof createAuth> | undefined;
+  var auth: Auth<ReturnType<typeof getAuthOptions>> | undefined;
+  var authTest: Auth<ReturnType<typeof getAuthTestOptions>> | undefined;
 }
 
-function createAuth() {
-  return betterAuth({
+function getAuthOptions() {
+  return {
     database: prismaAdapter(getPrisma(), {
       provider: 'sqlite'
     }),
@@ -40,10 +42,25 @@ function createAuth() {
         }
       })
     }
-  });
+  };
+}
+
+function getAuthTestOptions() {
+  const authOptions = getAuthOptions();
+  return {
+    ...authOptions,
+    plugins: [...authOptions.plugins, testUtils()]
+  };
 }
 
 export function getAuth() {
-  globalThis.auth ??= createAuth();
+  globalThis.auth ??= betterAuth(getAuthOptions());
   return globalThis.auth;
+}
+
+export function getAuthTest() {
+  if (process.env.NODE_ENV !== 'test')
+    throw new Error('getAuthTest can only be used in test environment');
+  globalThis.authTest ??= betterAuth(getAuthTestOptions());
+  return globalThis.authTest;
 }
