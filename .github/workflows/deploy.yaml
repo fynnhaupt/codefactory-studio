@@ -8,6 +8,7 @@ on:
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 env:
+  name: codefactory-studio
   registry: ghcr.io
 
 jobs:
@@ -52,7 +53,7 @@ jobs:
         with:
           result-encoding: string
           script: |
-            const name = '${{ github.repository }}';
+            const name = '${{ env.name }}';
             const packages = ${{ needs.changesets-deploy.outputs.packages }};
             const pkg = packages.find(pkg => pkg.name.includes(name));
             return pkg?.version ?? '';
