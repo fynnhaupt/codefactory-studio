@@ -1,7 +1,7 @@
 {
   "name": "codefactory-studio",
   "description": "Open-source, self-hosted typescript platform for orchestrating software factories through a dashboard.",
-  "version": "0.0.1",
+  "version": "0.0.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/fynnhaupt/codefactory-studio"
