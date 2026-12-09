@@ -47,7 +47,7 @@ export default defineConfig({
     // },
   ],
   webServer: {
-    command: 'next dev -p 3100',
+    command: 'prisma migrate reset --force && next dev -p 3100',
     url: 'http://localhost:3100/',
     reuseExistingServer: !process.env.CI
   }
